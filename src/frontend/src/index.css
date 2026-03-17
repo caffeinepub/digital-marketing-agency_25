@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark theme base */
+    --background: 0.082 0 0;
+    --foreground: 0.96 0 0;
+
+    --card: 0.115 0 0;
+    --card-foreground: 0.96 0 0;
+
+    --popover: 0.115 0 0;
+    --popover-foreground: 0.96 0 0;
+
+    /* Primary = yellow #FFD700 */
+    --primary: 0.879 0.169 85;
+    --primary-foreground: 0.08 0 0;
+
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.96 0 0;
+
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.879 0.169 85;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.879 0.169 85;
+
+    /* Brand tokens */
+    --yellow: 0.879 0.169 85;
+    --yellow-dim: 0.82 0.145 83;
+    --whatsapp: 0.72 0.17 150;
+    --whatsapp-hover: 0.64 0.16 148;
+    --surface: 0.115 0 0;
+    --surface-raised: 0.155 0 0;
+    --text-muted: 0.55 0 0;
+
+    /* Charts (unused but required) */
+    --chart-1: 0.879 0.169 85;
+    --chart-2: 0.72 0.17 150;
+    --chart-3: 0.6 0.118 184;
+    --chart-4: 0.828 0.189 84;
+    --chart-5: 0.769 0.188 70;
+
+    /* Sidebar */
+    --sidebar: 0.115 0 0;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.879 0.169 85;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.96 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.879 0.169 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .text-yellow {
+    color: oklch(var(--yellow));
+  }
+
+  .bg-yellow {
+    background-color: oklch(var(--yellow));
+  }
+
+  .text-whatsapp {
+    color: oklch(var(--whatsapp));
+  }
+
+  .bg-whatsapp {
+    background-color: oklch(var(--whatsapp));
+  }
+
+  .bg-surface {
+    background-color: oklch(var(--surface));
+  }
+
+  .bg-surface-raised {
+    background-color: oklch(var(--surface-raised));
+  }
+
+  .border-subtle {
+    border-color: oklch(var(--border));
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.72 0.17 150 / 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 14px oklch(0.72 0.17 150 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.72 0.17 150 / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
